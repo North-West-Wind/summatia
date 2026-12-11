@@ -1,5 +1,5 @@
 import { ChatInputCommandInteraction, PartialTextBasedChannelFields, PermissionFlagsBits, SlashCommandBuilder, SlashCommandIntegerOption,SlashCommandStringOption, SlashCommandSubcommandBuilder, Snowflake } from "discord.js";
-import { PowerLevelAction } from "matrix-bot-sdk";
+import { PowerLevelAction } from "@vector-im/matrix-bot-sdk";
 import Parser from "rss-parser";
 
 import { cleanUrl, renderMarkdown } from "../../helpers/strings";

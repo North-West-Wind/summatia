@@ -1,7 +1,7 @@
-import { SynapseUserList } from "matrix-bot-sdk";
-import { Startup, SummatiaListeners, SummatiaModule } from ".";
-import Logger from "../helpers/logger";
-import { Summatia } from "../summatia";
+import { SynapseUserList } from "@vector-im/matrix-bot-sdk";
+import { Startup, SummatiaListeners, SummatiaModule } from "..";
+import Logger from "../../helpers/logger";
+import { Summatia } from "../../summatia";
 
 export class NoticeModule extends SummatiaModule implements Startup {
 	readonly message: string;

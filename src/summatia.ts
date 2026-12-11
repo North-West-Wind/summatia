@@ -1,6 +1,6 @@
 import { ActivityType, Client, Events, GatewayIntentBits, MessageFlags, Partials, PresenceData, PresenceStatusData, Routes, Snowflake } from "discord.js";
 import { mkdirSync } from "fs";
-import { AutojoinRoomsMixin, AutojoinUpgradedRoomsMixin, MatrixClient, RustSdkCryptoStorageProvider, RustSdkCryptoStoreType, SimpleFsStorageProvider } from "matrix-bot-sdk";
+import { AutojoinRoomsMixin, AutojoinUpgradedRoomsMixin, MatrixClient, RustSdkCryptoStorageProvider, RustSdkCryptoStoreType, SimpleFsStorageProvider } from "@vector-im/matrix-bot-sdk";
 
 import { SummatiaDatabase } from "./db";
 import Logger from "./helpers/logger";
@@ -221,7 +221,7 @@ export class Summatia {
 		if (!this.useMatrix) return [];
 		const states = await this.matrix.getRoomState(roomId);
 		let names: string[] = [];
-		const name = states.filter(state => state.type == "m.room.name").pop()?.content.name || "";
+		const name = states.filter(state => state.type == "m.room.name").pop()?.content.name as string || "";
 		const parentState = states.filter(state => state.type == "m.space.parent").pop();
 		if (parentState) names = await this.getRoomParents(parentState.state_key);
 		names.unshift(name);

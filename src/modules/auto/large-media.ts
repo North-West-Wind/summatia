@@ -1,13 +1,13 @@
-import { MatrixClient } from "matrix-bot-sdk";
+import { MatrixClient } from "@vector-im/matrix-bot-sdk";
 import { MediaEventContent } from "matrix-js-sdk/lib/types";
 
-import { Summatia } from "../summatia";
-import { RoomMessageEvent } from "../types/events";
-import { Helpful, MatrixHandler, SummatiaListeners, SummatiaModule } from ".";
+import { Summatia } from "../../summatia";
+import { RoomMessageEvent } from "../../types/events";
+import { Helpful, MatrixHandler, SummatiaListeners, SummatiaModule } from "..";
 
 if (!process.env.MATRIX_BRIDGE_BOT) throw new Error("bridge bot id not set");
 
-export default class LargeMediaModule extends SummatiaModule implements MatrixHandler, Helpful {
+export class LargeMediaModule extends SummatiaModule implements MatrixHandler, Helpful {
 	lastMxc: { [roomId: string]: { sender: string, url: string } };
 
 	constructor() {

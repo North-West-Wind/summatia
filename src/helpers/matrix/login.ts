@@ -1,8 +1,6 @@
 import "dotenv/config";
 
-import { MatrixAuth } from "matrix-bot-sdk";
-
-import Logger from "../logger";
+import { MatrixAuth } from "@vector-im/matrix-bot-sdk";
 
 if (!process.env.MATRIX_HOMESERVER) throw new Error("homeserver not set");
 if (!process.env.MATRIX_USERNAME) throw new Error("username not set");
