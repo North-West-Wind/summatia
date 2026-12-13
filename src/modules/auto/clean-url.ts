@@ -3,7 +3,6 @@ import { DiscordHandler, MatrixHandler, SummatiaListeners, SummatiaModule } from
 import { Summatia } from "../../summatia";
 import { RoomMessageEvent } from "../../types/events";
 import { LinkifyIt } from "linkify-it";
-import { clean } from "@tickhq/clean-url";
 
 export class CleanURLAutoModule extends SummatiaModule implements DiscordHandler, MatrixHandler {
 	linkify: LinkifyIt;
@@ -15,6 +14,7 @@ export class CleanURLAutoModule extends SummatiaModule implements DiscordHandler
 
 	async onMatrixMessage(summatia: Summatia, roomId: string, event: RoomMessageEvent) {
 		if (event.content.msgtype != "m.text") return;
+		if (await summatia.isDiscordInRoom(roomId)) return;
 		const cleaned = await this.clean(event.content.body);
 		if (cleaned.length)
 			await summatia.matrix.replyText(roomId, event.event_id, `Your message contains some dirty links! I've cleaned them up for you :>\n${cleaned.join("\n")}`);
